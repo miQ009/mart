@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMart - Your Online Supermarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e8b57;
+            --secondary: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            transition: transform 0.3s;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #267349;
+        }
+        
+        .btn-danger {
+            background-color: var(--secondary);
+            border: none;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        .offer-banner {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 300px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .section {
+            display: none;
+            padding: 40px 0;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .category-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        .category-products {
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-step {
+            display: none;
+        }
+        
+        .checkout-step.active {
+            display: block;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .order-summary-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        
+        .checkout-nav {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .checkout-nav-item {
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        .checkout-nav-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .order-confirmation {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Offer Banner -->
+    <div class="offer-banner">
+        <div class="container">
+            <p class="mb-0">🎉 Get 15% off on your first order! Use code: WELCOME15 🎉</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shopping-basket me-2"></i>SuperMart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="deals">Deals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <div class="search-container me-2">
+                        <a href="#" class="btn btn-outline-primary" id="search-btn">
+                            <i class="fas fa-search"></i>
+                        </a>
+                        <div class="search-results" id="search-results">
+                            <div class="search-result-item">
+                                <div class="fw-bold">Organic Bananas</div>
+                                <div class="small">Fruits & Vegetables</div>
+                            </div>
+                            <div class="search-result-item">
+                                <div class="fw-bold">Fresh Strawberries</div>
+                                <div class="small">Fruits & Vegetables</div>
+                            </div>
+                            <div class="search-result-item">
+                                <div class="fw-bold">Farm Eggs</div>
+                                <div class="small">Dairy & Eggs</div>
+                            </div>
+                            <div class="search-result-item">
+                                <div class="fw-bold">Whole Wheat Bread</div>
+                                <div class="small">Bakery</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="#" class="btn btn-primary position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home-section" class="section active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold mb-4">Fresh Groceries Delivered to Your Door</h1>
+                <p class="lead mb-4">Shop from over 10,000+ products with free delivery on orders above $50</p>
+                <a href="#" class="btn btn-primary btn-lg" data-section="categories">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="container mb-5">
+            <h2 class="text-center mb-4">Shop by Category</h2>
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="category-card card" data-category="fruits-vegetables">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Fruits & Vegetables">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Fruits & Vegetables</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="category-card card" data-category="dairy-eggs">
+                        <img src="Photos/Dairy.jpg" class="card-img-top" alt="Dairy & Eggs">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Dairy & Eggs</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="category-card card" data-category="meat-seafood">
+                        <img src="https://images.unsplash.com/photo-1574856344991-aaa31b6f4ce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Meat & Seafood">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Meat & Seafood</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="category-card card" data-category="bakery">
+                        <img src="Photos/Bakery.jpg" class="card-img-top" alt="Bakery">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Bakery</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="container mb-5" id="products">
+            <h2 class="text-center mb-4">Featured Products</h2>
+            <div class="row" id="product-list">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="bg-light py-5 mb-5">
+            <div class="container">
+                <h2 class="text-center mb-4">What Our Customers Say</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                                <p class="card-text">"SuperMart has the freshest produce and the delivery is always on time. Highly recommended!"</p>
+                                <h5 class="card-title">- Sarah M.</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                                <p class="card-text">"The mobile app makes ordering so convenient. I love the weekly deals and the rewards program."</p>
+                                <h5 class="card-title">- James K.</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center p-4">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star-half-alt text-warning"></i>
+                                </div>
+                                <p class="card-text">"Their customer service is exceptional. They resolved an issue with my order quickly and professionally."</p>
+                                <h5 class="card-title">- Lisa T.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories-section" class="section">
+        <div class="container py-5">
+            <div class="category-header text-center">
+                <h2 id="current-category-title">All Categories</h2>
+                <p id="current-category-desc">Browse our wide selection of grocery items</p>
+            </div>
+            
+            <div class="row">
+                <!-- Sidebar with filters -->
+                <div class="col-md-3">
+                    <div class="filter-sidebar">
+                        <h5 class="filter-title">Categories</h5>
+                        <div class="filter-group">
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-all" value="all" checked>
+                                <label class="form-check-label" for="filter-all">
+                                    All Categories
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-fruits" value="fruits-vegetables">
+                                <label class="form-check-label" for="filter-fruits">
+                                    Fruits & Vegetables
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-dairy" value="dairy-eggs">
+                                <label class="form-check-label" for="filter-dairy">
+                                    Dairy & Eggs
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-meat" value="meat-seafood">
+                                <label class="form-check-label" for="filter-meat">
+                                    Meat & Seafood
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-bakery" value="bakery">
+                                <label class="form-check-label" for="filter-bakery">
+                                    Bakery
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" name="categoryFilter" id="filter-beverages" value="beverages">
+                                <label class="form-check-label" for="filter-beverages">
+                                    Beverages
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <h5 class="filter-title">Price Range</h5>
+                        <div class="filter-group">
+                            <div class="form-check">
+                                <input class="form-check-input price-filter" type="radio" name="priceFilter" id="price-all" value="all" checked>
+                                <label class="form-check-label" for="price-all">
+                                    All Prices
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input price-filter" type="radio" name="priceFilter" id="price-under5" value="under5">
+                                <label class="form-check-label" for="price-under5">
+                                    Under $5
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input price-filter" type="radio" name="priceFilter" id="price-5to10" value="5to10">
+                                <label class="form-check-label" for="price-5to10">
+                                    $5 - $10
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input price-filter" type="radio" name="priceFilter" id="price-over10" value="over10">
+                                <label class="form-check-label" for="price-over10">
+                                    Over $10
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <h5 class="filter-title">Sort By</h5>
+                        <div class="filter-group">
+                            <select class="form-select" id="sort-by">
+                                <option value="name">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="price">Price (Low to High)</option>
+                                <option value="price-desc">Price (High to Low)</option>
+                                <option value="popularity">Popularity</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100 mt-3" id="apply-filters">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Products grid -->
+                <div class="col-md-9">
+                    <div class="row" id="category-products">
+                        <!-- Category products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section id="deals-section" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">Today's Best Deals</h2>
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body text-center p-5">
+                            <h1 class="display-4 fw-bold">Weekend Sale!</h1>
+                            <p class="lead">Up to 50% off on selected items</p>
+                            <p>Offer valid until Sunday midnight</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 class="text-center mb-4">Featured Deals</h3>
+            <div class="row" id="deals-list">
+                <!-- Deals will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">About SuperMart</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="Photos/Mart.jpg" class="img-fluid rounded mb-4" alt="Our Store">
+                </div>
+                <div class="col-md-6">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2010, SuperMart started as a small local grocery store with a vision to provide fresh, high-quality products at affordable prices. Today, we've grown into a trusted online supermarket serving thousands of customers across the country.</p>
+                    <p>We work directly with local farmers and producers to bring you the freshest products while supporting local communities.</p>
+                    <h3>Our Mission</h3>
+                    <p>To make grocery shopping convenient, affordable, and enjoyable for everyone. We believe that everyone deserves access to fresh, healthy food without breaking the bank.</p>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-3 text-center">
+                    <div class="card p-4">
+                        <i class="fas fa-truck fa-3x text-primary mb-3"></i>
+                        <h4>Fast Delivery</h4>
+                        <p>We deliver within 2 hours in metro areas</p>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="card p-4">
+                        <i class="fas fa-leaf fa-3x text-primary mb-3"></i>
+                        <h4>Fresh Products</h4>
+                        <p>Direct from farms to your doorstep</p>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="card p-4">
+                        <i class="fas fa-medal fa-3x text-primary mb-3"></i>
+                        <h4>Quality Guarantee</h4>
+                        <p>Not satisfied? Get a full refund</p>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="card p-4">
+                        <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Our team is always here to help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">Contact Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <h4 class="mb-4">Send us a Message</h4>
+                        <form id="contact-form">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-4 h-100">
+                        <h4 class="mb-4">Contact Information</h4>
+                        <div class="mb-3">
+                            <h5><i class="fas fa-map-marker-alt text-primary me-2"></i> Address</h5>
+                            <p>123 Grocery Street, Foodville, NV 12345</p>
+                        </div>
+                        <div class="mb-3">
+                            <h5><i class="fas fa-phone text-primary me-2"></i> Phone</h5>
+                            <p>(555) 123-4567</p>
+                        </div>
+                        <div class="mb-3">
+                            <h5><i class="fas fa-envelope text-primary me-2"></i> Email</h5>
+                            <p>support@supermart.com</p>
+                        </div>
+                        <div class="mb-3">
+                            <h5><i class="fas fa-clock text-primary me-2"></i> Hours</h5>
+                            <p>Monday-Friday: 8am-10pm</p>
+                            <p>Saturday-Sunday: 9am-11pm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout-section" class="section">
+        <div class="container py-5">
+            <h2 class="text-center mb-4">Checkout</h2>
+            
+            <!-- Checkout Navigation -->
+            <div class="checkout-nav mb-5">
+                <div class="d-flex justify-content-center">
+                    <div class="checkout-nav-item active" data-step="1">Cart</div>
+                    <div class="px-2 py-3"><i class="fas fa-chevron-right text-muted"></i></div>
+                    <div class="checkout-nav-item" data-step="2">Information</div>
+                    <div class="px-2 py-3"><i class="fas fa-chevron-right text-muted"></i></div>
+                    <div class="checkout-nav-item" data-step="3">Shipping</div>
+                    <div class="px-2 py-3"><i class="fas fa-chevron-right text-muted"></i></div>
+                    <div class="checkout-nav-item" data-step="4">Payment</div>
+                    <div class="px-2 py-3"><i class="fas fa-chevron-right text-muted"></i></div>
+                    <div class="checkout-nav-item" data-step="5">Confirmation</div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Cart Review -->
+            <div class="checkout-step active" id="step-1">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card p-4 mb-4">
+                            <h4 class="mb-4">Your Cart</h4>
+                            <div id="checkout-cart-items">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4">
+                            <h4 class="mb-4">Order Summary</h4>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span>$<span id="checkout-subtotal">0.00</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <span>$<span id="checkout-shipping">0.00</span></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax</span>
+                                <span>$<span id="checkout-tax">0.00</span></span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total</strong>
+                                <strong>$<span id="checkout-total">0.00</span></strong>
+                            </div>
+                            <button class="btn btn-primary w-100" id="proceed-to-info">Proceed to Information</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Customer Information -->
+            <div class="checkout-step" id="step-2">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card p-4">
+                            <h4 class="mb-4">Customer Information</h4>
+                            <form id="customer-info-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="first-name" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="first-name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="last-name" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="last-name" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="checkout-email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="create-account">
+                                    <label class="form-check-label" for="create-account">
+                                        Create an account for faster checkout next time
+                                    </label>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="back-to-cart">Back to Cart</button>
+                                    <button type="submit" class="btn btn-primary">Continue to Shipping</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Shipping Information -->
+            <div class="checkout-step" id="step-3">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card p-4">
+                            <h4 class="mb-4">Shipping Information</h4>
+                            <form id="shipping-form">
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Address</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="apartment" class="form-label">Apartment, suite, etc. (optional)</label>
+                                    <input type="text" class="form-control" id="apartment">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-5 mb-3">
+                                        <label for="city" class="form-label">City</label>
+                                        <input type="text" class="form-control" id="city" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="state" class="form-label">State</label>
+                                        <select class="form-select" id="state" required>
+                                            <option value="">Select State</option>
+                                            <option value="CA">California</option>
+                                            <option value="TX">Texas</option>
+                                            <option value="FL">Florida</option>
+                                            <option value="NY">New York</option>
+                                            <option value="IL">Illinois</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="zip" class="form-label">ZIP Code</label>
+                                        <input type="text" class="form-control" id="zip" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Shipping Method</label>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="shipping-method" id="standard-shipping" value="standard" checked>
+                                        <label class="form-check-label" for="standard-shipping">
+                                            Standard Shipping (3-5 business days) - $4.99
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="shipping-method" id="express-shipping" value="express">
+                                        <label class="form-check-label" for="express-shipping">
+                                            Express Shipping (1-2 business days) - $9.99
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="back-to-info">Back to Information</button>
+                                    <button type="submit" class="btn btn-primary">Continue to Payment</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4: Payment Information -->
+            <div class="checkout-step" id="step-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card p-4">
+                            <h4 class="mb-4">Payment Information</h4>
+                            <form id="payment-form">
+                                <div class="mb-3">
+                                    <label for="card-number" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="card-name" class="form-label">Name on Card</label>
+                                        <input type="text" class="form-control" id="card-name" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="card-expiry" class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="card-expiry" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="card-cvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="card-cvv" placeholder="123" required>
+                                    </div>
+                                </div>
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="save-card">
+                                    <label class="form-check-label" for="save-card">
+                                        Save card for future purchases
+                                    </label>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="back-to-shipping">Back to Shipping</button>
+                                    <button type="submit" class="btn btn-primary" id="place-order">Place Order</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5: Order Confirmation -->
+            <div class="checkout-step" id="step-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card p-4 text-center">
+                            <div class="confirmation-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2 class="mb-3">Thank You for Your Order!</h2>
+                            <p class="mb-4">Your order has been placed successfully. Order number: <strong>#SM<span id="order-number"></span></strong></p>
+                            <p class="mb-4">A confirmation email has been sent to <strong id="confirmation-email"></strong></p>
+                            <div class="mb-4">
+                                <h5>Estimated Delivery Date</h5>
+                                <p id="delivery-date"></p>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button class="btn btn-primary me-3" id="continue-shopping">Continue Shopping</button>
+                                <button class="btn btn-outline-primary" id="view-order">View Order Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>SuperMart</h4>
+                    <p>Your one-stop online supermarket for all your daily needs. Quality products at affordable prices.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white" data-section="home">Home</a></li>
+                        <li><a href="#" class="text-white" data-section="categories">Categories</a></li>
+                        <li><a href="#" class="text-white" data-section="deals">Deals</a></li>
+                        <li><a href="#" class="text-white" data-section="about">About Us</a></li>
+                        <li><a href="#" class="text-white" data-section="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white" data-category="fruits-vegetables">Fruits & Vegetables</a></li>
+                        <li><a href="#" class="text-white" data-category="dairy-eggs">Dairy & Eggs</a></li>
+                        <li><a href="#" class="text-white" data-category="meat-seafood">Meat & Seafood</a></li>
+                        <li><a href="#" class="text-white" data-category="bakery">Bakery</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to our newsletter for updates and exclusive offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email" id="newsletter-email">
+                        <button class="btn btn-primary" type="button" id="subscribe-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2023 SuperMart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Your Shopping Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items">
+                <!-- Cart items will be loaded here -->
+                <p class="text-center" id="empty-cart-message">Your cart is empty</p>
+            </div>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-3">
+                    <h5>Total: $<span id="cart-total">0.00</span></h5>
+                </div>
+                <button class="btn btn-primary w-100" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="3000">
+        <div class="toast-header">
+            <strong class="me-auto">SuperMart</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="toast-message">
+            <!-- Toast message will appear here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize toast
+            const toast = new bootstrap.Toast($('.toast'));
+            
+            // Show toast message
+            function showToast(message) {
+                $('#toast-message').text(message);
+                toast.show();
+            }
+
+            // Sample product data
+            const products = [
+                {
+                    id: 1,
+                    name: "Organic Bananas",
+                    price: 2.99,
+                    category: "fruits-vegetables",
+                    image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 10,
+                    popularity: 95
+                },
+                {
+                    id: 2,
+                    name: "Fresh Strawberries",
+                    price: 4.99,
+                    category: "fruits-vegetables",
+                    image: "https://images.unsplash.com/photo-1543528176-61b239494933?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 0,
+                    popularity: 88
+                },
+                {
+                    id: 3,
+                    name: "Farm Eggs (Dozen)",
+                    price: 3.49,
+                    category: "dairy-eggs",
+                    image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 5,
+                    popularity: 92
+                },
+                {
+                    id: 4,
+                    name: "Whole Wheat Bread",
+                    price: 2.49,
+                    category: "bakery",
+                    image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 0,
+                    popularity: 85
+                },
+                {
+                    id: 5,
+                    name: "Organic Milk",
+                    price: 4.29,
+                    category: "dairy-eggs",
+                    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 15,
+                    popularity: 90
+                },
+                {
+                    id: 6,
+                    name: "Atlantic Salmon",
+                    price: 9.99,
+                    category: "meat-seafood",
+                    image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 10,
+                    popularity: 87
+                },
+                {
+                    id: 7,
+                    name: "Fresh Broccoli",
+                    price: 1.99,
+                    category: "fruits-vegetables",
+                    image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 0,
+                    popularity: 82
+                },
+                {
+                    id: 8,
+                    name: "Greek Yogurt",
+                    price: 3.79,
+                    category: "dairy-eggs",
+                    image: "Photos/Greek Yogurt.jpg",
+                    discount: 5,
+                    popularity: 89
+                },
+                {
+                    id: 9,
+                    name: "Orange Juice",
+                    price: 3.99,
+                    category: "beverages",
+                    image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 0,
+                    popularity: 84
+                },
+                {
+                    id: 10,
+                    name: "Chicken Breast",
+                    price: 7.99,
+                    category: "meat-seafood",
+                    image: "Photos/chicken.jpg",
+                    discount: 5,
+                    popularity: 91
+                },
+                {
+                    id: 11,
+                    name: "Croissants (4pk)",
+                    price: 3.99,
+                    category: "bakery",
+                    image: "Photos/Croissant.jpg",
+                    discount: 10,
+                    popularity: 86
+                },
+                {
+                    id: 12,
+                    name: "Bottled Water (24pk)",
+                    price: 4.99,
+                    category: "beverages",
+                    image: "Photos/Water.jpg",
+                    discount: 0,
+                    popularity: 83
+                }
+            ];
+
+            // Deals data
+            const deals = [
+                {
+                    id: 101,
+                    name: "Weekend Special Bundle",
+                    price: 19.99,
+                    originalPrice: 29.99,
+                    category: "Special Offers",
+                    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 33
+                },
+                {
+                    id: 102,
+                    name: "Family Pack - Meat & Veggies",
+                    price: 39.99,
+                    originalPrice: 49.99,
+                    category: "Special Offers",
+                    image: "https://images.unsplash.com/photo-1574856344991-aaa31b6f4ce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    discount: 20
+                },
+                {
+                    id: 103,
+                    name: "Organic Breakfast Bundle",
+                    price: 24.99,
+                    originalPrice: 34.99,
+                    category: "Special Offers",
+                    image: "Photos/Organic.jpg",
+                    discount: 29
+                }
+            ];
+
+            // Cart array to store added products
+            let cart = [];
+            
+            // Checkout data
+            let checkoutData = {
+                customer: {},
+                shipping: {},
+                payment: {}
+            };
+
+            // Display products
+            function displayProducts() {
+                let productHtml = '';
+                
+                products.forEach(product => {
+                    const discountedPrice = product.price - (product.price * (product.discount / 100));
+                    
+                    productHtml += `
+                        <div class="col-md-3 col-6">
+                            <div class="product-card card">
+                                ${product.discount > 0 ? `<div class="discount-badge">${product.discount}% OFF</div>` : ''}
+                                <img src="${product.image}" class="product-img card-img-top" alt="${product.name}">
+                                <div class="card-body">
+                                    <h5 class="card-title">${product.name}</h5>
+                                    <p class="card-text">${getCategoryName(product.category)}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            ${product.discount > 0 ? `
+                                                <span class="text-muted text-decoration-line-through">$${product.price.toFixed(2)}</span>
+                                                <span class="fw-bold text-primary">$${discountedPrice.toFixed(2)}</span>
+                                            ` : `
+                                                <span class="fw-bold text-primary">$${product.price.toFixed(2)}</span>
+                                            `}
+                                        </div>
+                                        <button class="btn btn-sm btn-primary add-to-cart" data-id="${product.id}">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                $('#product-list').html(productHtml);
+            }
+
+            // Display category products with filtering
+            function displayCategoryProducts(categories = ['all'], priceFilter = 'all', sortBy = 'name') {
+                let filteredProducts = [...products];
+                
+                // Filter by category
+                if (!categories.includes('all')) {
+                    filteredProducts = filteredProducts.filter(product => categories.includes(product.category));
+                }
+                
+                // Filter by price
+                if (priceFilter === 'under5') {
+                    filteredProducts = filteredProducts.filter(product => product.price < 5);
+                } else if (priceFilter === '5to10') {
+                    filteredProducts = filteredProducts.filter(product => product.price >= 5 && product.price <= 10);
+                } else if (priceFilter === 'over10') {
+                    filteredProducts = filteredProducts.filter(product => product.price > 10);
+                }
+                
+                // Sort products
+                if (sortBy === 'name') {
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sortBy === 'name-desc') {
+                    filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+                } else if (sortBy === 'price') {
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                } else if (sortBy === 'price-desc') {
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                } else if (sortBy === 'popularity') {
+                    filteredProducts.sort((a, b) => b.popularity - a.popularity);
+                }
+                
+                let productHtml = '';
+                
+                if (filteredProducts.length === 0) {
+                    productHtml = `
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h4>No products found</h4>
+                            <p>Try adjusting your filters to see more results.</p>
+                        </div>
+                    `;
+                } else {
+                    filteredProducts.forEach(product => {
+                        const discountedPrice = product.price - (product.price * (product.discount / 100));
+                        
+                        productHtml += `
+                            <div class="col-md-4 col-6 mb-4">
+                                <div class="product-card card">
+                                    ${product.discount > 0 ? `<div class="discount-badge">${product.discount}% OFF</div>` : ''}
+                                    <img src="${product.image}" class="product-img card-img-top" alt="${product.name}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${product.name}</h5>
+                                        <p class="card-text">${getCategoryName(product.category)}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                ${product.discount > 0 ? `
+                                                    <span class="text-muted text-decoration-line-through">$${product.price.toFixed(2)}</span>
+                                                    <span class="fw-bold text-primary">$${discountedPrice.toFixed(2)}</span>
+                                                ` : `
+                                                    <span class="fw-bold text-primary">$${product.price.toFixed(2)}</span>
+                                                `}
+                                            </div>
+                                            <button class="btn btn-sm btn-primary add-to-cart" data-id="${product.id}">
+                                                <i class="fas fa-cart-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                $('#category-products').html(productHtml);
+                
+                // Update category title and description
+                if (!categories.includes('all') && categories.length > 0) {
+                    if (categories.length === 1) {
+                        $('#current-category-title').text(getCategoryName(categories[0]));
+                        $('#current-category-desc').text(`Browse our selection of ${getCategoryName(categories[0]).toLowerCase()}`);
+                    } else {
+                        $('#current-category-title').text('Multiple Categories');
+                        $('#current-category-desc').text(`Browse products from ${categories.length} categories`);
+                    }
+                } else {
+                    $('#current-category-title').text('All Categories');
+                    $('#current-category-desc').text('Browse our wide selection of grocery items');
+                }
+            }
+
+            // Get category display name
+            function getCategoryName(categoryId) {
+                const categories = {
+                    'fruits-vegetables': 'Fruits & Vegetables',
+                    'dairy-eggs': 'Dairy & Eggs',
+                    'meat-seafood': 'Meat & Seafood',
+                    'bakery': 'Bakery',
+                    'beverages': 'Beverages'
+                };
+                
+                return categories[categoryId] || categoryId;
+            }
+
+            // Display deals
+            function displayDeals() {
+                let dealsHtml = '';
+                
+                deals.forEach(product => {
+                    const discountedPrice = product.price - (product.price * (product.discount / 100));
+                    
+                    dealsHtml += `
+                        <div class="col-md-4 col-6">
+                            <div class="product-card card">
+                                <div class="discount-badge">${product.discount}% OFF</div>
+                                <img src="${product.image}" class="product-img card-img-top" alt="${product.name}">
+                                <div class="card-body">
+                                    <h5 class="card-title">${product.name}</h5>
+                                    <p class="card-text">${product.category}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-muted text-decoration-line-through">$${product.originalPrice.toFixed(2)}</span>
+                                            <span class="fw-bold text-primary">$${product.price.toFixed(2)}</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-primary add-to-cart" data-id="${product.id}">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                $('#deals-list').html(dealsHtml);
+            }
+
+            // Add to cart function
+            function addToCart(productId) {
+                let product;
+                
+                // Check if it's a regular product or a deal
+                if (productId < 100) {
+                    product = products.find(p => p.id === productId);
+                } else {
+                    product = deals.find(p => p.id === productId);
+                }
+                
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                
+                // Show notification
+                showToast(`${product.name} added to cart!`);
+            }
+
+            // Update cart display
+            function updateCart() {
+                const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+                $('#cart-count').text(cartCount);
+                
+                let cartHtml = '';
+                let total = 0;
+                
+                if (cart.length === 0) {
+                    $('#empty-cart-message').show();
+                } else {
+                    $('#empty-cart-message').hide();
+                    
+                    cart.forEach(item => {
+                        const discountedPrice = item.price - (item.price * ((item.discount || 0) / 100));
+                        const itemTotal = discountedPrice * item.quantity;
+                        total += itemTotal;
+                        
+                        cartHtml += `
+                            <div class="cart-item">
+                                <div class="d-flex justify-content-between">
+                                    <h6>${item.name}</h6>
+                                    <span>$${discountedPrice.toFixed(2)} x ${item.quantity}</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span>$${itemTotal.toFixed(2)}</span>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-secondary decrease-item" data-id="${item.id}">-</button>
+                                        <button class="btn btn-sm btn-outline-danger remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                $('#cart-items').html(cartHtml);
+                $('#cart-total').text(total.toFixed(2));
+                
+                // Update checkout cart if it exists
+                if ($('#checkout-cart-items').length) {
+                    updateCheckoutCart();
+                }
+                
+                // Add event listeners to cart buttons
+                $('.remove-item').on('click', function() {
+                    const id = parseInt($(this).data('id'));
+                    cart = cart.filter(item => item.id !== id);
+                    updateCart();
+                    showToast('Item removed from cart');
+                });
+                
+                $('.decrease-item').on('click', function() {
+                    const id = parseInt($(this).data('id'));
+                    const item = cart.find(item => item.id === id);
+                    
+                    if (item.quantity > 1) {
+                        item.quantity -= 1;
+                        showToast(`Quantity decreased for ${item.name}`);
+                    } else {
+                        cart = cart.filter(item => item.id !== id);
+                        showToast('Item removed from cart');
+                    }
+                    
+                    updateCart();
+                });
+            }
+            
+            // Update checkout cart
+            function updateCheckoutCart() {
+                let cartHtml = '';
+                let subtotal = 0;
+                
+                cart.forEach(item => {
+                    const discountedPrice = item.price - (item.price * ((item.discount || 0) / 100));
+                    const itemTotal = discountedPrice * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    cartHtml += `
+                        <div class="order-summary-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6>${item.name}</h6>
+                                    <small class="text-muted">${getCategoryName(item.category)}</small>
+                                </div>
+                                <span>$${itemTotal.toFixed(2)}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small>Qty: ${item.quantity}</small>
+                                <small>$${discountedPrice.toFixed(2)} each</small>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                $('#checkout-cart-items').html(cartHtml);
+                
+                // Calculate totals
+                const shipping = subtotal > 50 ? 0 : 4.99;
+                const tax = subtotal * 0.08; // 8% tax
+                const total = subtotal + shipping + tax;
+                
+                $('#checkout-subtotal').text(subtotal.toFixed(2));
+                $('#checkout-shipping').text(shipping.toFixed(2));
+                $('#checkout-tax').text(tax.toFixed(2));
+                $('#checkout-total').text(total.toFixed(2));
+            }
+            
+            // Checkout navigation
+            function goToCheckoutStep(step) {
+                $('.checkout-step').removeClass('active');
+                $(`#step-${step}`).addClass('active');
+                
+                $('.checkout-nav-item').removeClass('active');
+                $(`.checkout-nav-item[data-step="${step}"]`).addClass('active');
+                
+                // Update cart on step 1
+                if (step === 1) {
+                    updateCheckoutCart();
+                }
+            }
+            
+            // Setup checkout functionality
+            function setupCheckout() {
+                // Proceed to information step
+                $('#proceed-to-info').on('click', function() {
+                    if (cart.length === 0) {
+                        showToast('Your cart is empty!');
+                        return;
+                    }
+                    goToCheckoutStep(2);
+                });
+                
+                // Back to cart
+                $('#back-to-cart').on('click', function() {
+                    goToCheckoutStep(1);
+                });
+                
+                // Customer info form
+                $('#customer-info-form').on('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Save customer info
+                    checkoutData.customer = {
+                        firstName: $('#first-name').val(),
+                        lastName: $('#last-name').val(),
+                        email: $('#checkout-email').val(),
+                        phone: $('#phone').val(),
+                        createAccount: $('#create-account').is(':checked')
+                    };
+                    
+                    goToCheckoutStep(3);
+                });
+                
+                // Back to info
+                $('#back-to-info').on('click', function() {
+                    goToCheckoutStep(2);
+                });
+                
+                // Shipping form
+                $('#shipping-form').on('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Save shipping info
+                    checkoutData.shipping = {
+                        address: $('#address').val(),
+                        apartment: $('#apartment').val(),
+                        city: $('#city').val(),
+                        state: $('#state').val(),
+                        zip: $('#zip').val(),
+                        method: $('input[name="shipping-method"]:checked').val()
+                    };
+                    
+                    goToCheckoutStep(4);
+                });
+                
+                // Back to shipping
+                $('#back-to-shipping').on('click', function() {
+                    goToCheckoutStep(3);
+                });
+                
+                // Payment form
+                $('#payment-form').on('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Save payment info
+                    checkoutData.payment = {
+                        cardNumber: $('#card-number').val(),
+                        cardName: $('#card-name').val(),
+                        cardExpiry: $('#card-expiry').val(),
+                        cardCvv: $('#card-cvv').val(),
+                        saveCard: $('#save-card').is(':checked')
+                    };
+                    
+                    // Generate random order number
+                    const orderNumber = Math.floor(100000 + Math.random() * 900000);
+                    $('#order-number').text(orderNumber);
+                    
+                    // Set confirmation email
+                    $('#confirmation-email').text(checkoutData.customer.email);
+                    
+                    // Set delivery date (2-3 days from now)
+                    const deliveryDate = new Date();
+                    deliveryDate.setDate(deliveryDate.getDate() + (checkoutData.shipping.method === 'express' ? 2 : 3));
+                    $('#delivery-date').text(deliveryDate.toDateString());
+                    
+                    goToCheckoutStep(5);
+                    
+                    // Clear cart
+                    cart = [];
+                    updateCart();
+                });
+                
+                // Continue shopping
+                $('#continue-shopping').on('click', function() {
+                    $('.section').removeClass('active');
+                    $('#home-section').addClass('active');
+                    
+                    // Update nav
+                    $('.nav-link').removeClass('active');
+                    $(`a[data-section="home"]`).addClass('active');
+                });
+                
+                // View order
+                $('#view-order').on('click', function() {
+                    alert('Order details would be shown here. In a real application, this would link to an order details page.');
+                });
+            }
+
+            // Navigation functionality
+            function setupNavigation() {
+                // Handle nav link clicks
+                $('a[data-section]').on('click', function(e) {
+                    e.preventDefault();
+                    const section = $(this).data('section');
+                    
+                    // Update active nav link
+                    $('.nav-link').removeClass('active');
+                    $(this).addClass('active');
+                    
+                    // Show the corresponding section
+                    $('.section').removeClass('active');
+                    $(`#${section}-section`).addClass('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+                
+                // Handle footer link clicks
+                $('.footer a[data-section]').on('click', function(e) {
+                    e.preventDefault();
+                    const section = $(this).data('section');
+                    
+                    // Update active nav link
+                    $('.nav-link').removeClass('active');
+                    $(`a[data-section="${section}"]`).addClass('active');
+                    
+                    // Show the corresponding section
+                    $('.section').removeClass('active');
+                    $(`#${section}-section`).addClass('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+                
+                // Handle category card clicks
+                $('.category-card').on('click', function() {
+                    const category = $(this).data('category');
+                    
+                    // Update active nav link
+                    $('.nav-link').removeClass('active');
+                    $(`a[data-section="categories"]`).addClass('active');
+                    
+                    // Show the categories section
+                    $('.section').removeClass('active');
+                    $('#categories-section').addClass('active');
+                    
+                    // Set the category filter
+                    $(`.category-filter`).prop('checked', false);
+                    $(`.category-filter#filter-${category}`).prop('checked', true);
+                    
+                    // Display products for this category
+                    displayCategoryProducts([category]);
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+                
+                // Handle footer category links
+                $('.footer a[data-category]').on('click', function(e) {
+                    e.preventDefault();
+                    const category = $(this).data('category');
+                    
+                    // Update active nav link
+                    $('.nav-link').removeClass('active');
+                    $(`a[data-section="categories"]`).addClass('active');
+                    
+                    // Show the categories section
+                    $('.section').removeClass('active');
+                    $('#categories-section').addClass('active');
+                    
+                    // Set the category filter
+                    $(`.category-filter`).prop('checked', false);
+                    $(`.category-filter#filter-${category}`).prop('checked', true);
+                    
+                    // Display products for this category
+                    displayCategoryProducts([category]);
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+                
+                // Handle checkout button
+                $('#checkout-btn').on('click', function() {
+                    if (cart.length === 0) {
+                        showToast('Your cart is empty!');
+                        return;
+                    }
+                    
+                    // Close cart offcanvas
+                    bootstrap.Offcanvas.getInstance($('#cartOffcanvas')).hide();
+                    
+                    // Update active nav link
+                    $('.nav-link').removeClass('active');
+                    
+                    // Show the checkout section
+                    $('.section').removeClass('active');
+                    $('#checkout-section').addClass('active');
+                    
+                    // Initialize checkout
+                    goToCheckoutStep(1);
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            }
+            
+            // Search functionality
+            function setupSearch() {
+                $('#search-btn').on('click', function(e) {
+                    e.preventDefault();
+                    $('#search-results').toggle();
+                });
+                
+                // Close search results when clicking outside
+                $(document).on('click', function(e) {
+                    if (!$(e.target).closest('.search-container').length) {
+                        $('#search-results').hide();
+                    }
+                });
+            }
+            
+            // Contact form handling
+            function setupContactForm() {
+                $('#contact-form').on('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simple form validation
+                    const name = $('#name').val();
+                    const email = $('#email').val();
+                    const message = $('#message').val();
+                    
+                    if (name && email && message) {
+                        // In a real application, you would send this data to a server
+                        showToast('Thank you for your message! We will get back to you soon.');
+                        $('#contact-form')[0].reset();
+                    } else {
+                        showToast('Please fill in all fields.');
+                    }
+                });
+            }
+            
+            // Subscribe functionality
+            function setupSubscribe() {
+                $('#subscribe-btn').on('click', function() {
+                    const email = $('#newsletter-email').val();
+                    
+                    if (email) {
+                        if (isValidEmail(email)) {
+                            showToast('Thank you for subscribing to our newsletter!');
+                            $('#newsletter-email').val('');
+                        } else {
+                            showToast('Please enter a valid email address.');
+                        }
+                    } else {
+                        showToast('Please enter your email address.');
+                    }
+                });
+            }
+            
+            // Email validation
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Category filtering
+            function setupCategoryFilters() {
+                // Apply filters button
+                $('#apply-filters').on('click', function() {
+                    const selectedCategories = [];
+                    $('input[name="categoryFilter"]:checked').each(function() {
+                        selectedCategories.push($(this).val());
+                    });
+                    
+                    const priceFilter = $('input[name="priceFilter"]:checked').val();
+                    const sortBy = $('#sort-by').val();
+                    
+                    displayCategoryProducts(selectedCategories, priceFilter, sortBy);
+                });
+                
+                // Enter key in filters
+                $('.filter-sidebar input').on('keypress', function(e) {
+                    if (e.which === 13) {
+                        $('#apply-filters').click();
+                    }
+                });
+                
+                // Handle "All Categories" checkbox
+                $('#filter-all').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('.category-filter').not(this).prop('checked', false);
+                    }
+                });
+                
+                // Handle other category checkboxes
+                $('.category-filter').not('#filter-all').on('change', function() {
+                    if ($(this).is(':checked')) {
+                        $('#filter-all').prop('checked', false);
+                    }
+                    
+                    // If no categories are selected, check "All Categories"
+                    if ($('.category-filter:checked').length === 0) {
+                        $('#filter-all').prop('checked', true);
+                    }
+                });
+            }
+
+            // Initialize the page
+            displayProducts();
+            displayDeals();
+            displayCategoryProducts(); // Show all products initially
+            updateCart();
+            setupNavigation();
+            setupSearch();
+            setupContactForm();
+            setupSubscribe();
+            setupCategoryFilters();
+            setupCheckout();
+
+            // Event delegation for add to cart buttons
+            $(document).on('click', '.add-to-cart', function() {
+                const productId = parseInt($(this).data('id'));
+                addToCart(productId);
+            });
+        });
+    </script>
+</body>
+</html>
